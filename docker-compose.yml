@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # 1. O Banco de Dados
+  db:
+    image: postgres:15
+    container_name: erp_db
+    environment:
+      - POSTGRES_DB=erp_db
+      - POSTGRES_USER=erp_user
+      - POSTGRES_PASSWORD=erp_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - erp_network
+
+  # 2. O Backend (Django)
+  backend:
+    build: ./erp_hospitalar
+    container_name: erp_backend
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./erp_hospitalar:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      # Aqui dizemos ao Django para buscar o host chamado "db"
+      - DB_HOST=db
+      - DB_NAME=erp_db
+      - DB_USER=erp_user
+      - DB_PASSWORD=erp_password
+    networks:
+      - erp_network
+
+  # 3. O Microsserviço (Flask)
+  microservico:
+    build: ./microservico_notificacoes
+    container_name: erp_notifications
+    volumes:
+      - ./microservico_notificacoes:/app
+    ports:
+      - "5000:5000"
+    networks:
+      - erp_network
+
+  # 4. O Frontend (Streamlit)
+  frontend:
+    build: ./frontend_dashboard
+    container_name: erp_dashboard
+    volumes:
+      - ./frontend_dashboard:/app
+    ports:
+      - "8501:8501"
+    environment:
+      # O Streamlit precisa saber que está rodando sem monitor
+      - STREAMLIT_SERVER_HEADLESS=true
+    networks:
+      - erp_network
+
+networks:
+  erp_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
