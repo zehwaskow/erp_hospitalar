@@ -26,10 +26,10 @@ Este projeto simula um ERP hospitalar focado em agendamento de consultas. O obje
 
 ```mermaid
 graph LR
-    User[Usuário] -- HTTP --> Front[Streamlit :8501]
-    Front -- REST API --> Back[Django API :8000]
-    Back -- SQL --> DB[(Postgres :5432)]
-    Back -- HTTP/Trigger --> Micro[Flask Notificações :5000]
+    User["Usuário"] -- HTTP --> Front["Streamlit :8501"]
+    Front -- REST API --> Back["Django API :8000"]
+    Back -- SQL --> DB[("Postgres :5432")]
+    Back -- HTTP/Trigger --> Micro["Flask Notificações :5000"]
 
 
 ⚙️ Como Rodar o Projeto
