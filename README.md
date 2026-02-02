@@ -30,6 +30,7 @@ graph LR
     Front -- REST API --> Back["Django API :8000"]
     Back -- SQL --> DB[("Postgres :5432")]
     Back -- HTTP/Trigger --> Micro["Flask Notificações :5000"]
+```
 
 
 ⚙️ Como Rodar o Projeto
